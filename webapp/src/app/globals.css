@@ -1,0 +1,15 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+@import '../styles/homepage.css';
+@import '../styles/registration.css';
+@import '../styles/dashboard.css';
+@import '../styles/content.css';
+@import '../styles/layout.css';
+@import '../styles/tutorial.css';
+@import '../styles/udemy.css';
+
+:root {
+  --brand: #037244;
+  --brand-2: #ECF0F1;
+  --accent: #ffa500;
+}

@@ -1,0 +1,57 @@
+// Primary database (projman): users, packages, tutorial videos, software IDs.
+// Run `npm run db:pull` to introspect the live schema and overwrite the
+// `model` blocks below with the real columns. The skeleton here exists so
+// `prisma generate` works on a fresh checkout before introspection.
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/projman"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model projman_user {
+  projmanuserid       Int     @id @default(autoincrement())
+  softwareid          String? @db.VarChar(191)
+  employeename        String  @unique @db.VarChar(191)
+  designation         String? @db.VarChar(64)
+  passwordData        String  @db.VarChar(255)
+  program_holder_name String? @db.VarChar(191)
+
+  @@index([program_holder_name], map: "idx_program_holder_name")
+}
+
+model projectmanagementsoftwareid {
+  id         Int     @id @default(autoincrement())
+  softwareid String  @unique @db.VarChar(191)
+}
+
+model strucexpackages {
+  moduleId          Int     @id @default(autoincrement())
+  moduleName        String  @db.VarChar(191)
+  moduleDescription String? @db.Text
+  pictureLocation   String? @db.VarChar(255)
+  tutorialLocation  String? @db.VarChar(255)
+  status            String  @default("in_process") @db.VarChar(16)
+  tutorial_key      String? @db.VarChar(64)
+  sort_order        Int     @default(0)
+}
+
+model tutorial_videos {
+  id               Int      @id @default(autoincrement())
+  tutorial_key     String   @db.VarChar(64)
+  section_name     String   @db.VarChar(128)
+  section_order    Int      @default(0)
+  video_youtube_id String   @db.VarChar(64)
+  label            String   @db.VarChar(255)
+  duration         String?  @db.VarChar(16)
+  lesson_order     Int      @default(0)
+  is_active        Int      @default(1) @db.TinyInt
+  created_at       DateTime @default(now())
+
+  @@index([tutorial_key], map: "idx_tutorial_key")
+  @@index([is_active], map: "idx_active")
+}

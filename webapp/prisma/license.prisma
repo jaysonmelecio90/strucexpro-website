@@ -1,0 +1,24 @@
+// Secondary database (StrucExData): desktop-app license records.
+// Read-only from the website. Generates a separate Prisma client.
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/license"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("LICENSE_DATABASE_URL")
+}
+
+model ProgramDataList {
+  id                Int     @id @default(autoincrement())
+  ProgramName       String  @db.VarChar(191)
+  ProgramModuleID   Int
+  ProgramType       String  @db.VarChar(32)
+  ProgramDate       String? @db.VarChar(32)
+  ProgramHolderName String  @db.VarChar(191)
+  FrameCE           String? @db.VarChar(64)
+
+  @@index([ProgramHolderName])
+}
