@@ -1,0 +1,17 @@
+# Hard-stop any PHP/CGI execution from inside uploads
+<FilesMatch "\.(php|phtml|phar|phps|pl|py|cgi|sh)$">
+  Require all denied
+</FilesMatch>
+
+# Force safe Content-Type on what should be images
+<FilesMatch "\.(jpg|jpeg|png|gif|webp)$">
+  Header set X-Content-Type-Options "nosniff"
+</FilesMatch>
+
+# Prevent the engine from parsing PHP here at all
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+  php_flag engine off
+</IfModule>

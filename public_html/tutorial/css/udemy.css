@@ -1,0 +1,679 @@
+/* ============================================
+   StrucEx — Udemy-style Tutorial Stylesheet
+   ============================================ */
+
+:root {
+  --brand: #037244;
+  --brand-dark: #025d33;
+  --brand-light: #0a8e57;
+  --accent: #ffa500;
+  --ink: #0f1b14;
+  --ink-soft: #4b5a52;
+  --ink-mute: #8a978f;
+  --bg: #f7f9f8;
+  --surface: #ffffff;
+  --stage: #0f1b14;
+  --border: #e3e8e5;
+  --shadow-sm: 0 1px 3px rgba(15, 27, 20, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 27, 20, 0.08);
+  --radius-md: 12px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- Reset (scoped overrides over base tutorial.css) ---------- */
+.udemy-shell * {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* ---------- Modern Navbar (overrides tutorial.css base) ---------- */
+#navbar {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid rgba(15, 27, 20, 0.06);
+  padding: 0.75rem 0;
+}
+
+#logo {
+  color: var(--brand) !important;
+  font-weight: 800;
+  text-shadow: none;
+  font-size: 1.45rem;
+  letter-spacing: -0.5px;
+}
+
+#logo span,
+#logo .text-light {
+  color: var(--ink) !important;
+  font-weight: 600;
+}
+
+.nav-item .nav-link {
+  color: var(--ink-soft) !important;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0.45rem 0.95rem;
+}
+
+.nav-item .nav-link:hover,
+.nav-item .nav-link.active {
+  background: rgba(3, 114, 68, 0.08) !important;
+  color: var(--brand) !important;
+}
+
+/* ---------- Hero / Tutorial Header ---------- */
+.HomeTutorial {
+  padding-top: 100px !important;
+  padding-bottom: 2rem;
+  background:
+    radial-gradient(900px 480px at 10% 0%, rgba(3, 114, 68, 0.10) 0, transparent 60%),
+    radial-gradient(700px 400px at 90% 0%, rgba(255, 165, 0, 0.10) 0, transparent 55%),
+    var(--bg) !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+.HomeTutorial .main-txt h1 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-shadow: none !important;
+  margin-bottom: 0.5rem;
+}
+
+.HomeTutorial .main-txt h1 span {
+  color: var(--brand);
+}
+
+/* ---------- Udemy Layout ---------- */
+.udemy-shell {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+}
+
+.udemy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 991px) {
+  .udemy-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Video Stage ---------- */
+.udemy-stage {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 90px;
+}
+
+@media (max-width: 991px) {
+  .udemy-stage { position: static; }
+}
+
+.udemy-player-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--stage);
+}
+
+.udemy-player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.udemy-stage-meta {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.udemy-lesson-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--ink);
+  margin: 0 0 0.85rem;
+  line-height: 1.35;
+}
+
+.udemy-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.udemy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #eef3f0;
+  color: var(--ink-soft);
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+
+.udemy-chip i { color: var(--brand); }
+
+.udemy-chip-accent {
+  background: rgba(255, 0, 0, 0.08);
+  color: #c0392b;
+  border-color: rgba(255, 0, 0, 0.15);
+}
+
+.udemy-chip-accent i { color: #ff0000; }
+
+/* ---------- Curriculum Sidebar ---------- */
+.udemy-curriculum {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  max-height: calc(100vh - 110px);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 90px;
+}
+
+@media (max-width: 991px) {
+  .udemy-curriculum {
+    position: static;
+    max-height: none;
+  }
+}
+
+.udemy-curriculum-head {
+  padding: 1.1rem 1.25rem;
+  background: linear-gradient(180deg, #f4f7f5 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.udemy-curriculum-head h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin: 0 0 0.15rem;
+  color: var(--ink);
+  letter-spacing: -0.2px;
+}
+
+.udemy-curriculum-head small {
+  color: var(--ink-mute);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.udemy-sections {
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Custom scrollbar */
+.udemy-sections::-webkit-scrollbar { width: 8px; }
+.udemy-sections::-webkit-scrollbar-track { background: transparent; }
+.udemy-sections::-webkit-scrollbar-thumb {
+  background: #d3dad6;
+  border-radius: 999px;
+}
+.udemy-sections::-webkit-scrollbar-thumb:hover { background: #b6bfba; }
+
+/* ---------- Section ---------- */
+.udemy-section {
+  border-bottom: 1px solid var(--border);
+}
+
+.udemy-section:last-child { border-bottom: none; }
+
+.udemy-section-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: #fafbfa;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.udemy-section-head:hover {
+  background: #f0f4f1;
+}
+
+.udemy-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.udemy-chevron {
+  font-size: 0.75rem;
+  color: var(--ink-mute);
+  transition: transform var(--transition);
+}
+
+.udemy-section.open .udemy-chevron {
+  transform: rotate(0deg);
+}
+
+.udemy-section:not(.open) .udemy-chevron {
+  transform: rotate(-90deg);
+}
+
+.udemy-section-count {
+  font-size: 0.78rem;
+  color: var(--ink-mute);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Lessons ---------- */
+.udemy-lessons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 1200px;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+  background: #fff;
+}
+
+.udemy-section:not(.open) .udemy-lessons {
+  max-height: 0;
+}
+
+.udemy-lesson {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem 0.75rem 2.25rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.udemy-lesson:hover {
+  background: #f4f8f5;
+  color: var(--ink);
+}
+
+.udemy-lesson-icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--ink-mute);
+  transition: color var(--transition);
+}
+
+.udemy-lesson:hover .udemy-lesson-icon { color: var(--brand); }
+
+.udemy-lesson-text {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.udemy-duration {
+  font-size: 0.75rem;
+  color: var(--ink-mute);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Active lesson */
+.udemy-lesson.active {
+  background: rgba(3, 114, 68, 0.08);
+  color: var(--brand);
+  font-weight: 600;
+  border-left-color: var(--brand);
+}
+
+.udemy-lesson.active .udemy-lesson-icon { color: var(--brand); }
+.udemy-lesson.active .udemy-lesson-icon i::before { content: "\f144"; /* circle-play solid */ }
+
+/* ---------- Reports / Gallery (modern) ---------- */
+.report,
+.gallary {
+  padding: 4rem 0 3rem !important;
+  margin-top: 0 !important;
+  background: var(--surface);
+}
+
+.report .main-txt h1,
+.gallary .main-txt h1 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  text-shadow: none !important;
+  letter-spacing: -0.5px;
+}
+
+.report .main-txt h1 span,
+.gallary .main-txt h1 span {
+  color: var(--brand);
+}
+
+.report .card,
+.gallary .card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  background: var(--surface);
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+}
+
+.report .card:hover,
+.gallary .card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.report .card img,
+.gallary .card img {
+  border-radius: 0;
+  transition: transform 0.6s ease;
+}
+
+.report .card:hover img,
+.gallary .card:hover img {
+  transform: scale(1.05);
+}
+
+/* ---------- Footer (modernized for tutorial pages) ---------- */
+#footer {
+  margin-top: 4rem !important;
+  padding: 3rem 1.5rem 1.25rem !important;
+  background: linear-gradient(180deg, #1a2620 0%, #0f1b14 100%) !important;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+#footer h1 {
+  color: #fff !important;
+  font-weight: 800;
+  text-shadow: none !important;
+  font-size: 1.6rem;
+  padding-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+#footer h1 span { color: var(--accent) !important; }
+
+#footer p {
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 540px;
+  margin: 0 auto 1rem;
+  font-size: 0.9rem;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.social-links i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  margin: 0;
+  font-size: 0.95rem;
+  transition: all var(--transition);
+  cursor: pointer;
+}
+
+.social-links i:hover {
+  background: var(--accent) !important;
+  color: var(--ink) !important;
+  transform: translateY(-3px);
+}
+
+.copyright p {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 1.25rem;
+}
+
+/* ---------- Mobile Tweaks ---------- */
+@media (max-width: 768px) {
+  .udemy-stage-meta { padding: 1rem 1.1rem 1.25rem; }
+  .udemy-lesson-title { font-size: 1.15rem; }
+  .udemy-lesson { padding-left: 1.5rem; }
+  .HomeTutorial { padding-top: 90px !important; }
+}
+
+/* ============================================
+   In-Process / Coming Soon panel + Other Modules
+   (used when a tutorial has no videos in DB,
+    and on tutorial/comingSoon.php)
+   ============================================ */
+.in-process-card {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) 1fr;
+  gap: 2rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.ip-icon-col {
+  background: linear-gradient(135deg, #f0f9f4 0%, #e6f4ec 100%);
+  border-radius: 14px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.ip-icon-col img {
+  max-width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(3, 114, 68, 0.2));
+}
+
+.ip-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 165, 0, 0.15);
+  color: #b36b00;
+  border: 1px solid rgba(255, 165, 0, 0.25);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.85rem;
+}
+
+.ip-body h2 {
+  font-weight: 800;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  letter-spacing: -0.5px;
+  color: var(--ink);
+  margin: 0 0 0.75rem;
+}
+
+.ip-body p {
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 0.6rem;
+}
+
+.ip-body .ip-sub {
+  color: #6b7a72;
+  font-size: 0.9rem;
+}
+
+.ip-actions {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.ip-actions .btn {
+  border-radius: 10px;
+  padding: 0.65rem 1.2rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ip-actions .btn-primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  box-shadow: 0 6px 16px rgba(3, 114, 68, 0.25);
+}
+
+.ip-actions .btn-primary:hover {
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
+  transform: translateY(-1px);
+}
+
+.ip-actions .btn-outline-success {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.ip-actions .btn-outline-success:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .in-process-card {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+  }
+  .ip-icon-col img { max-height: 160px; }
+}
+
+.other-packages { margin: 2.5rem 0 1rem; }
+.other-head { margin-bottom: 1rem; }
+.other-head h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: var(--ink);
+  margin: 0;
+}
+.other-head small { color: var(--ink-mute); }
+
+.other-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.85rem;
+}
+
+.other-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.7rem 0.9rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.other-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(3, 114, 68, 0.25);
+  color: var(--ink);
+}
+
+.other-card img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+  background: #f4f7f5;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.other-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.other-meta strong {
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.other-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.other-tag-active {
+  background: rgba(3, 114, 68, 0.10);
+  color: var(--brand);
+}
+
+.other-tag-soon {
+  background: rgba(255, 165, 0, 0.15);
+  color: #b36b00;
+}

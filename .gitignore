@@ -1,0 +1,42 @@
+# ============================================================
+# StrucEx — gitignore
+# ============================================================
+
+# Sensitive — production database dumps, license dumps, anything
+# with PII (names, emails, password hashes, encrypted serial keys).
+DO_NOT_UPLOAD_HERE/
+
+# Local-only XAMPP creds — overrides Hostinger creds when present.
+# Never uploaded to prod, never committed.
+resources/config.local.php
+
+# Editor / OS junk
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# PHP / Composer (if added later)
+vendor/
+composer.lock
+
+# Node (if added later)
+node_modules/
+
+# Build artifacts / archives
+*.zip
+*.tar
+*.tar.gz
+*.rar
+
+# Logs
+*.log
+logs/
+
+# Temp uploads
+public_html/uploads/
+public_html/tmp/
